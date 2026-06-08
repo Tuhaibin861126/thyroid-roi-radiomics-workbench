@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>B-Mode Ultrasound ROI Radiomics Workbench</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>B-Mode Ultrasound ROI Radiomics Workbench</h1>
+        <p>Clinical-first ROI scoring interface for occult high-volume CLNM risk estimation</p>
+      </div>
+      <div class="status-line">
+        <span id="modelStatus">Model loaded</span>
+        <span id="privacyStatus">Local browser processing</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel left-panel" aria-label="Inputs">
+        <section class="section">
+          <div class="section-title">Image</div>
+          <label class="file-drop" for="dicomInput">
+            <span class="file-drop-title">Upload DICOM</span>
+            <span id="fileName">No image selected</span>
+          </label>
+          <input id="dicomInput" type="file" accept=".dcm,.dicom,application/dicom,*/*" />
+          <div class="button-row">
+            <button id="loadDemoBtn" type="button">Load demo</button>
+            <button id="resetViewBtn" type="button" title="Reset image and ROI view">Reset</button>
+          </div>
+          <dl class="meta-grid">
+            <div><dt>Mode</dt><dd id="imageMode">-</dd></div>
+            <div><dt>Size</dt><dd id="imageSize">-</dd></div>
+            <div><dt>Spacing</dt><dd id="pixelSpacing">-</dd></div>
+          </dl>
+        </section>
+
+        <section class="section">
+          <div class="section-title">ROI</div>
+          <div class="button-grid">
+            <button id="autoRoiBtn" type="button" title="Create an editable initial contour">Auto ROI</button>
+            <button id="drawModeBtn" type="button" title="Click points on the image to draw a polygon">Draw</button>
+            <button id="editModeBtn" type="button" title="Drag ROI vertices">Edit</button>
+            <button id="undoBtn" type="button" title="Remove last ROI point">Undo</button>
+            <button id="clearRoiBtn" type="button" title="Clear ROI">Clear</button>
+            <button id="finishRoiBtn" type="button" title="Finish polygon drawing">Finish</button>
+          </div>
+          <label class="control-label" for="roiOpacity">ROI opacity</label>
+          <input id="roiOpacity" type="range" min="0.1" max="0.7" value="0.32" step="0.02" />
+          <dl class="meta-grid">
+            <div><dt>Vertices</dt><dd id="roiVertices">0</dd></div>
+            <div><dt>Area</dt><dd id="roiArea">-</dd></div>
+            <div><dt>Mean gray</dt><dd id="roiMean">-</dd></div>
+          </dl>
+        </section>
+
+        <section class="section">
+          <div class="section-title">Clinical Variables</div>
+          <label class="field-label">
+            <span>Tumor maximum diameter, cm</span>
+            <input id="tumorDiameter" type="number" min="0" max="10" step="0.01" value="1.20" />
+          </label>
+          <label class="check-row">
+            <input id="nonSmoothMargin" type="checkbox" checked />
+            <span>Non-smooth margin contour</span>
+          </label>
+          <label class="check-row">
+            <input id="ctirads4c" type="checkbox" checked />
+            <span>C-TIRADS 4C subclass</span>
+          </label>
+          <label class="check-row">
+            <input id="multifocality" type="checkbox" />
+            <span>Multifocality</span>
+          </label>
+          <label class="check-row">
+            <input id="richVascularity" type="checkbox" />
+            <span>Rich vascularity</span>
+          </label>
+        </section>
+      </aside>
+
+      <section class="viewer-panel" aria-label="ROI viewer">
+        <div class="viewer-toolbar">
+          <div class="segmented" role="group" aria-label="Tool mode">
+            <button id="toolEdit" class="active" type="button">Edit</button>
+            <button id="toolDraw" type="button">Draw</button>
+          </div>
+          <div class="canvas-hint" id="canvasHint">Upload a DICOM or load the demo image.</div>
+        </div>
+        <div class="canvas-shell">
+          <canvas id="imageCanvas" width="980" height="720"></canvas>
+        </div>
+      </section>
+
+      <aside class="panel right-panel" aria-label="Results">
+        <section class="section result-section">
+          <div class="section-title">Risk Output</div>
+          <div class="risk-card" id="riskCard">
+            <span class="risk-label">Final predicted risk</span>
+            <strong id="finalRisk">-</strong>
+            <span id="riskTier">Awaiting ROI</span>
+          </div>
+          <div class="metric-list">
+            <div><span>Clinical probability</span><strong id="clinicalProb">-</strong></div>
+            <div><span>Radiomics probability</span><strong id="radiomicsProb">-</strong></div>
+            <div><span>Fusion probability</span><strong id="fusionProb">-</strong></div>
+            <div><span>rad_score</span><strong id="radScore">-</strong></div>
+            <div><span>Workflow route</span><strong id="workflowRoute">-</strong></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">Radiomics Features</div>
+          <div id="featureTable" class="feature-table"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">Export</div>
+          <div class="button-grid exports">
+            <button id="exportJsonBtn" type="button">JSON</button>
+            <button id="exportMaskBtn" type="button">Mask PNG</button>
+            <button id="exportOverlayBtn" type="button">Overlay PNG</button>
+            <button id="exportCsvBtn" type="button">Feature CSV</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="model-config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "app": "B-Mode Ultrasound ROI Radiomics Workbench",
+  "version": "2026.06-demo",
+  "image": {
+    "file": "demo_case.png",
+    "width": 1024,
+    "height": 768,
+    "spacing": [0.0686, 0.0686],
+    "metadata": {
+      "modality": "US",
+      "manufacturer": "Philips Medical Systems",
+      "model": "EPIQ 7",
+      "photo": "MONOCHROME2",
+      "samples": 1,
+      "frames": 1
+    }
+  },
+  "clinical_inputs": {
+    "tumor_max_diameter_cm": 1.2,
+    "non_smooth_margin": 1,
+    "ctirads_4c": 1,
+    "multifocality": 0,
+    "rich_vascularity": 0
+  },
+  "notes": "The web page generates an editable example ROI automatically when the demo image is loaded."
+}
